@@ -93,4 +93,4 @@ python-version = "3.14"
 
 [tool.ty.rules]
 unresolved-attribute = "ignore"
-unresolved-import = "ignore"
+import-not-found = "ignore"
