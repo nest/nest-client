@@ -48,7 +48,7 @@ documentation = "https://nest-simulator.readthedocs.io"
 
 [project.optional-dependencies]
 server = [
-  "nest-server>=3.0.0b8",
+  "nest-server>=3.0.0rc2",
 ]
 
 [dependency-groups]
@@ -65,7 +65,7 @@ requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv]
-exclude-newer = "3 days" # It should be at least 3 days (default cooldown in dependabot).
+# exclude-newer = "3 days" # It should be at least 3 days (default cooldown in dependabot).
 
 [tool.ruff]
 # Same as Black.

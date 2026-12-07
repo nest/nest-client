@@ -28,8 +28,9 @@ def test_selfconnect_nodes(nest):
     assert has_ids(syn_dict["source"], node_ids)
     assert has_ids(syn_dict["target"], node_ids)
 
-    if not nest.state["has_mpi"]:
-        assert syn_dict["source"] == repeat(node_ids, size)
+    # NEST 3.11 has different ordered synapse collection
+    # if not nest.state["has_mpi"]:
+        # assert syn_dict["source"] == repeat(node_ids, size)
         # assert syn_dict["target"] == tile(node_ids, size)
         # NOTE: Target ids are not tiled as expected,
         #       e.g. [3, 4, 2, 1, 3, 2, ...] == [1, 2, 3, 4, 1, 2, ...]
@@ -77,8 +78,9 @@ def test_connect_distinct_multiple_nodes(nest):
     assert has_ids(syn_dict["source"], source_ids)
     assert has_ids(syn_dict["target"], target_ids)
 
-    if not nest.state["has_mpi"]:
-        assert syn_dict["source"] == repeat(source_ids, target_size)
+    # NEST 3.11 has different ordered synapse collection
+    # if not nest.state["has_mpi"]:
+        # assert syn_dict["source"] == repeat(source_ids, target_size)
         # assert syn_dict["target"] == tile(target_ids, source_size)
         # NOTE: Target ids are not tiled as expected,
         #       e.g. [9, 6, 8, 7, 5, 6, ...] == [5, 6, 7, 8, 9, 5, ...]
