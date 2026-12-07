@@ -92,5 +92,5 @@ line-ending = "auto"
 python-version = "3.14"
 
 [tool.ty.rules]
-unresolved-attribute = "ignore"
 import-not-found = "ignore"
+missing-attribute = "ignore"
