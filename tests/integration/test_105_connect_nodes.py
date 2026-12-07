@@ -1,6 +1,6 @@
 from random import randint
 
-from test_100_helpers import has_ids, repeat
+from test_100_helpers import has_ids
 
 size = randint(2, 5)
 
@@ -30,10 +30,10 @@ def test_selfconnect_nodes(nest):
 
     # NEST 3.11 has different ordered synapse collection
     # if not nest.state["has_mpi"]:
-        # assert syn_dict["source"] == repeat(node_ids, size)
-        # assert syn_dict["target"] == tile(node_ids, size)
-        # NOTE: Target ids are not tiled as expected,
-        #       e.g. [3, 4, 2, 1, 3, 2, ...] == [1, 2, 3, 4, 1, 2, ...]
+    # assert syn_dict["source"] == repeat(node_ids, size)
+    # assert syn_dict["target"] == tile(node_ids, size)
+    # NOTE: Target ids are not tiled as expected,
+    #       e.g. [3, 4, 2, 1, 3, 2, ...] == [1, 2, 3, 4, 1, 2, ...]
 
 
 def test_connect_multiple_nodes(nest):
@@ -80,7 +80,7 @@ def test_connect_distinct_multiple_nodes(nest):
 
     # NEST 3.11 has different ordered synapse collection
     # if not nest.state["has_mpi"]:
-        # assert syn_dict["source"] == repeat(source_ids, target_size)
-        # assert syn_dict["target"] == tile(target_ids, source_size)
-        # NOTE: Target ids are not tiled as expected,
-        #       e.g. [9, 6, 8, 7, 5, 6, ...] == [5, 6, 7, 8, 9, 5, ...]
+    # assert syn_dict["source"] == repeat(source_ids, target_size)
+    # assert syn_dict["target"] == tile(target_ids, source_size)
+    # NOTE: Target ids are not tiled as expected,
+    #       e.g. [9, 6, 8, 7, 5, 6, ...] == [5, 6, 7, 8, 9, 5, ...]
