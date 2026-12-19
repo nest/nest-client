@@ -1049,7 +1049,7 @@ wheels = [
 
 [[package]]
 name = "nest-client"
-version = "0.2.0b3"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "requests" },
@@ -1057,8 +1057,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
-server = [
+backend = [
     { name = "nest-server" },
+    { name = "nest-simulator" },
 ]
 
 [package.dev-dependencies]
@@ -1072,11 +1073,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "nest-server", marker = "extra == 'server'", specifier = ">=3.0.0rc2" },
+    { name = "nest-server", marker = "extra == 'backend'", specifier = ">=3.1" },
+    { name = "nest-simulator", marker = "extra == 'backend'", specifier = ">=3.11" },
     { name = "requests", specifier = ">=2.34" },
     { name = "werkzeug", specifier = ">=3.1" },
 ]
-provides-extras = ["server"]
+provides-extras = ["backend"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1089,24 +1091,23 @@ dev = [
 
 [[package]]
 name = "nest-server"
-version = "3.0.0rc2"
+version = "3.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "flask" },
     { name = "flask-cors" },
     { name = "gunicorn" },
-    { name = "nest-simulator" },
     { name = "restrictedpython" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f9/88/101e9ad4e3f55f600a551083ef013a24e093ec4f56bfee99545b9b37566c/nest_server-3.0.0rc2.tar.gz", hash = "sha256:66d46d9e2f1498fccbbffe788420017299818f5466c55dfa8709a2b57edea06a", size = 34258, upload-time = "2026-12-07T11:52:21.854Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/69/06/fc88b03c810ab1fb213a3116feb6f015fe41935682d5a671208d05f7661e/nest_server-3.1.0.tar.gz", hash = "sha256:b580d145461466c639fd203a2704d447ca8279a194170df1a88881bb48274194", size = 34329, upload-time = "2026-12-19T15:10:05.497Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4b/4a/6108847e88aafcf092ab17e0c8cd5bd9ff003ee6f20363f681cbac895485/nest_server-3.0.0rc2-py3-none-any.whl", hash = "sha256:e131f03905cb07d091b0d76db99799ab82189391d5b4fde1e3475f977a35af8c", size = 36159, upload-time = "2026-12-07T11:52:20.763Z" },
+    { url = "https://files.pythonhosted.org/packages/62/6f/f5426068f296d049b8e5d15be53a3373dc5e9728b0a66be5bf5d87a5d4b5/nest_server-3.1.0-py3-none-any.whl", hash = "sha256:e2f3ce9935e9bda353f27fdab1607d85085fc9691cabf0aaadf433b34d2c6742", size = 36162, upload-time = "2026-12-19T15:10:04.14Z" },
 ]
 
 [[package]]
 name = "nest-simulator"
-version = "3.11.0rc2"
+version = "3.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cython" },
@@ -1114,24 +1115,20 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7a/e1/e7dccfd9bc246b07d83b9e0b3ae20469875cf46e2a22528b5b52f5f740dd/nest_simulator-3.11.0rc2.tar.gz", hash = "sha256:b08492f6cda53890069cdc52f563987d5bf5f370f2d4f6d5b2d68f5581146986", size = 36298412, upload-time = "2026-12-04T12:27:57.326Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/9d/f9a3ba28bd2ab396e8d8922abbd12c5087ff9f4cb4fa3b2c648f7c8e2014/nest_simulator-3.11.0.tar.gz", hash = "sha256:c88c74fbabcc6c757264d96c86b7778f0fd5738e29aeb9e1625394ec73b8da74", size = 36317878, upload-time = "2026-12-17T11:04:42.443Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/74/a6/c0ff06ded36bc1e9a3f31322644628bdf4c0ecd9e1463301e9e185a259ad/nest_simulator-3.11.0rc2-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:a76e432045e123c004d40f90734b408c7cff32cf0ce48d71b630782561a2b084", size = 8105046, upload-time = "2026-12-04T12:27:26.977Z" },
-    { url = "https://files.pythonhosted.org/packages/2e/d1/bcc8319d3cca88248ee9f423cbbab210388bb4ed4935323e807f8ad74e64/nest_simulator-3.11.0rc2-cp311-cp311-macosx_15_0_x86_64.whl", hash = "sha256:cc129aa0f641814e13fe99a105674f6672be079efc612f8b7ca21e54b3663c01", size = 10065940, upload-time = "2026-12-04T12:27:28.439Z" },
-    { url = "https://files.pythonhosted.org/packages/a3/fe/8532339b2c33eb206083942446c2f223d5cdee71744764e78d3d7323151c/nest_simulator-3.11.0rc2-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8920d74f49bd9442216d978305f992d85ec9c4e3df5e7aa15daf73fb4a865dca", size = 16449152, upload-time = "2026-12-04T12:27:30.715Z" },
-    { url = "https://files.pythonhosted.org/packages/2f/7c/b0590c376cdf38d73e8a0df3acb47de010b3c5d57c2034ef6393c4ee4d03/nest_simulator-3.11.0rc2-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:33f276bbf2df8c3dd9572d7547797833903613acfd8b00d5f113b4c373d58f5c", size = 18291942, upload-time = "2026-12-04T12:27:32.537Z" },
-    { url = "https://files.pythonhosted.org/packages/d5/73/10449a247699de77da4f74ad13440c1ac9c4600d7655ef08e926cd487d03/nest_simulator-3.11.0rc2-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:1cf9ac19e311adea0c7920f1d34bab898f7592d76d6cd961d5b25f3afcd29215", size = 8107642, upload-time = "2026-12-04T12:27:34.33Z" },
-    { url = "https://files.pythonhosted.org/packages/69/46/cefb94a03bcfe824f53769aafda213669c2d8055a890ec6df4d7293188cb/nest_simulator-3.11.0rc2-cp312-cp312-macosx_15_0_x86_64.whl", hash = "sha256:b4816ff3b21ba54d8b6d4539b7c48493c874feb74cba5a8ffcfdc769f3c2b7fe", size = 10072227, upload-time = "2026-12-04T12:27:35.892Z" },
-    { url = "https://files.pythonhosted.org/packages/78/8e/e46382bb734874ef4fc18de651b1473ed4957c5313c1d289e76c23f86670/nest_simulator-3.11.0rc2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6ade67e965092ed6c7ac83fb5195de55460f77748373ec1e4e8c15dbe47c09f1", size = 16444714, upload-time = "2026-12-04T12:27:38.192Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/74/cbe80a89acb9da609d539dd4e2f099a166af4527adb7d7c476eba4d37082/nest_simulator-3.11.0rc2-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:9cbe7284552db679211ef8e7a007f4697994bd99a33ace493792c663dcc19600", size = 18291034, upload-time = "2026-12-04T12:27:40.576Z" },
-    { url = "https://files.pythonhosted.org/packages/ac/5d/4b2d36cab20e69484c83b4b4471e0ebde97e4a38d0feb68f342e47bbea1c/nest_simulator-3.11.0rc2-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:784368657b651345f5d5d4700160620e7744fe428c5b0197d06acb2376d9e905", size = 8108743, upload-time = "2026-12-04T12:27:42.509Z" },
-    { url = "https://files.pythonhosted.org/packages/6e/86/21601b41d948d557a1019abdf1d5113b48ffcc9efca347f9ddaade5820b6/nest_simulator-3.11.0rc2-cp313-cp313-macosx_15_0_x86_64.whl", hash = "sha256:79f17b730c7cd5db144bdf1ae4953319d079d2640eef0322efc40e43d161ae33", size = 10072534, upload-time = "2026-12-04T12:27:44.014Z" },
-    { url = "https://files.pythonhosted.org/packages/6a/4c/229897ef58faa568ced43d49b0863098816985e23e96d6e71a477620cda2/nest_simulator-3.11.0rc2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ab33ac7cf45fd62ea2cfdc38cc60a58de5e4510c4f67bb3d063f10bd4455ad71", size = 16445277, upload-time = "2026-12-04T12:27:45.932Z" },
-    { url = "https://files.pythonhosted.org/packages/63/18/00f768e158c33102a8694061dc5a8b3dcc8bff138b638300264d552c05f7/nest_simulator-3.11.0rc2-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:7c74123c10b32fb8b39db9a58b4858b2120f7aadda67dde3733ee3944f026466", size = 18285641, upload-time = "2026-12-04T12:27:47.923Z" },
-    { url = "https://files.pythonhosted.org/packages/52/a9/ac1facb1b46fe5b65cab6e641578777570627470f165476b6e280fb67eb5/nest_simulator-3.11.0rc2-cp314-cp314-macosx_15_0_arm64.whl", hash = "sha256:8879115c7bc5da14d6d0828947b8a69600a39791ae268dcfed88d5f9cf142fe9", size = 8109991, upload-time = "2026-12-04T12:27:49.664Z" },
-    { url = "https://files.pythonhosted.org/packages/1f/87/e299565f561a82a7ad91eb1917bf287239c1ce42df43cc3f64e8d360e120/nest_simulator-3.11.0rc2-cp314-cp314-macosx_15_0_x86_64.whl", hash = "sha256:26b9ab29e23eab35c971701295b576fc2a4ffb0f57c33f617870d111b86c3232", size = 10073456, upload-time = "2026-12-04T12:27:51.15Z" },
-    { url = "https://files.pythonhosted.org/packages/54/9d/c93a3131cf234498ef20ad332ffe275d3533de8d5935da629bd21bb5aa45/nest_simulator-3.11.0rc2-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7e16deefe0df5d03ac0a25c855f990b3b2bff3930c635f0a9f4535687ae0417d", size = 16446397, upload-time = "2026-12-04T12:27:53.119Z" },
-    { url = "https://files.pythonhosted.org/packages/cd/83/9344d8c564ec7afc48c50ecba800c6443dc7bc687c6bfb1966910420a0d2/nest_simulator-3.11.0rc2-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:2f920aad3f4f63ba9e4a3a8ea957f439a68bf15aedb0edcb8dee79b80c98a866", size = 18289027, upload-time = "2026-12-04T12:27:55.219Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/9a/9888fd61bb072217962e36553c79ded3236a68c6ce7a8e29bc19151f525b/nest_simulator-3.11.0-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:8decec336e0e191c7ee2aa86745d513bdde2fb1f09df80f4a6ad49d172fffc0c", size = 8199487, upload-time = "2026-12-17T11:04:06.566Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/31/e5c7fcc1ed2486d9e35bc86404e6c2af771ca9787e636cbbe0e8caa53387/nest_simulator-3.11.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a63ace37676df4dc0cb5c097b117f507594cb0f813835d4374b500a583660289", size = 16476494, upload-time = "2026-12-17T11:04:09.239Z" },
+    { url = "https://files.pythonhosted.org/packages/db/a7/28f002b2c2d3aed010d669bb434afb881a2262594636a2234b11a58844b5/nest_simulator-3.11.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:b99e00d01a5c4224fa85e3c5c5aa68a3f7470adbb4468677bbee19751bf22a69", size = 18322927, upload-time = "2026-12-17T11:04:12.232Z" },
+    { url = "https://files.pythonhosted.org/packages/35/9b/aaef599a7976fabc89695d7a9d88aeb655fc948b601fa7a37d4fa0fe17ab/nest_simulator-3.11.0-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:650538a80ba8e1f3b3c172569427b5e93b89deb279d2fbce2745bba1736a0739", size = 8202223, upload-time = "2026-12-17T11:04:14.573Z" },
+    { url = "https://files.pythonhosted.org/packages/55/cc/6fdcae8120c214c00cf88a3f669acaa3539bbcfef1f85fabfe1ef83ff16e/nest_simulator-3.11.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fbd4705ada6f743575893f882ee270b425c83574605351d2095f390dbb8001be", size = 16471729, upload-time = "2026-12-17T11:04:17.496Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/84/e97f80b0ac0a2c28327e27ca44756375af0444565982bac6452d06de0268/nest_simulator-3.11.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:6a04bb2bbbbb0b30c3829b302d2b9d762489fa349e7aab77a52fccd3599d0131", size = 18320132, upload-time = "2026-12-17T11:04:20.484Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/a2/6e2f7754fd92463824f95da338a98139604e8dd3784d332aa9c0e3cddd02/nest_simulator-3.11.0-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:88daff491b421206ccc6952b6ca9583502c04bc1c21cff47587f04f7a4850b87", size = 8202143, upload-time = "2026-12-17T11:04:23.059Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/fa/1a92081c781f621176bf0a7355328060ccdf1bea56e49609598f0cf69691/nest_simulator-3.11.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0e7c4b7a3bb4e3bf54de652f1a1918c0cd3608c2eb72e2b9ea85b6b77d57b55f", size = 16469954, upload-time = "2026-12-17T11:04:26.393Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/99/39fca20379466ff67805017d2f709c66a00118b2d2d38ad1d76c64398e4a/nest_simulator-3.11.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:9bc781164201c4ca02cb6aa15b4a8f6c1113efa99e96ea7530d0dfed307be062", size = 18319882, upload-time = "2026-12-17T11:04:29.763Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/e1/31e2b013963d15ea7520c92062080eda8f66f0dc3386c97112a997b806cd/nest_simulator-3.11.0-cp314-cp314-macosx_15_0_arm64.whl", hash = "sha256:32271e0c779a8d282fb4f0dd82512480fe5c3ddf1321828ce59a35f6cfb5e863", size = 8203356, upload-time = "2026-12-17T11:04:32.213Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/fc/d22630a71cc7bbf789a3b07b13b61f1714b8fa4768500630f70b25a85edc/nest_simulator-3.11.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:16cf0772d00e0c6dfac66606bcacb923817647fd8d1476fd0cf8fe71ef436afb", size = 16472118, upload-time = "2026-12-17T11:04:34.636Z" },
+    { url = "https://files.pythonhosted.org/packages/99/5e/f69333fad5031e0381ee697c3c324b62d93f6c55bded7da6e07efb6301c6/nest_simulator-3.11.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:73c4162ad4de70bec437e0c99f9f2a4a0d00c3ca79411afe2d3db28a92edd0db", size = 18321239, upload-time = "2026-12-17T11:04:37.549Z" },
 ]
 
 [[package]]
