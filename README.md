@@ -152,7 +152,7 @@ uv sync --extra backend
 
 ### Test against multiple Python versions using ```uv```
 
-First start NEST Server then execute tests:
+First start NEST Server, then execute tests:
 
 ```bash
 make test-all
