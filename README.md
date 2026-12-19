@@ -147,10 +147,12 @@ We recommend to use virtual environment, e.g. with ```uv```:
 Install ```nest-client``` as an editable package
 
 ```bash
-uv pip install -e .
+uv sync --extra backend
 ```
 
 ### Test against multiple Python versions using ```uv```
+
+First start NEST Server then execute tests:
 
 ```bash
 make test-all
