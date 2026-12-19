@@ -11,13 +11,13 @@ code for NEST Simulator.
 
 ## Install NEST Client
 
-The client can be installed with this command (without NEST Server):
+The client can be installed with this command (without backend):
 
 ```bash
 pip install nest-client
 ```
 
-or install with NEST Server (and Simulator):
+or install with NEST Server and NEST Simulator:
 
 ```bash
 pip install nest-client[backend]
