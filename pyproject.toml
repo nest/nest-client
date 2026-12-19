@@ -1,6 +1,6 @@
 [project]
 name = "nest-client"
-version = "0.2.0b3"
+version = "0.2.0"
 description = "A Python-based client for the NEST Server"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -47,8 +47,9 @@ repository = "https://github.com/nest/nest-client"
 documentation = "https://nest-simulator.readthedocs.io"
 
 [project.optional-dependencies]
-server = [
-  "nest-server>=3.0.0rc2",
+backend = [
+  "nest-server>=3.1",
+  "nest-simulator>=3.11",
 ]
 
 [dependency-groups]
